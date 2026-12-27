@@ -20,6 +20,7 @@ flowchart LR
 | :--- | :--- |
 | `domain.py` | Values, rules and the ports; imports nothing about Roborock, MCP or Prometheus |
 | `adapter.py`, `login_store.py` | The ports on python-roborock and the login file |
+| `device_cache.py` | The library's device cache, made safe to write and read |
 | `mcp_server.py` | MCP tools and their wire format |
 | `poller.py`, `metrics.py` | Last readings and their Prometheus form |
 | `__main__.py` | Wiring and the commands `serve`, `login`, `devices` |

@@ -10,7 +10,6 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable, Sequence
-from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +21,7 @@ from roborock.devices.file_cache import FileCache
 from roborock.exceptions import RoborockException, RoborockInvalidCredentials
 from roborock.roborock_typing import RoborockCommand
 
+from .device_cache import open_cache
 from .domain import (
     DeviceInfo,
     History,
@@ -261,7 +261,7 @@ class RoborockProvider:
             self._cache_path.unlink(missing_ok=True)
         login = self._store.load()
         assert login is not None
-        self._cache = FileCache(self._cache_path)
+        self._cache = open_cache(self._cache_path)
         params = UserParams(
             username=login.email,
             user_data=UserData.from_dict(login.user_data),
@@ -287,8 +287,10 @@ class RoborockProvider:
 
     async def _flush(self) -> None:
         if self._cache is not None:
-            with suppress(OSError):
+            try:
                 await self._cache.flush()
+            except Exception as err:  # the cache is optional, the call must not fail on it
+                _LOGGER.warning("device cache not written: %s", type(err).__name__)
 
     async def close(self) -> None:
         manager, self._manager, self._version = self._manager, None, None
