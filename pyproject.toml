@@ -4,7 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "roborock-mcp"
-version = "0.1.0"
+# Releases are git tags worked out by CI; this is only what packaging requires.
+version = "0.0.0"
 description = "MCP server and Prometheus exporter for a Roborock vacuum"
 readme = "README.md"
 license = "Apache-2.0"

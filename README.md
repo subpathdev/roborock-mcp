@@ -78,3 +78,7 @@ podman run --rm -v "$PWD":/src:Z -w /src python:3.13-slim sh -c \
 ```
 
 `requirements.lock` pins the runtime dependencies of the image; Renovate updates it.
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org) (checked on every PR).
+A merge to `main` with a `feat:` or `fix:` commit releases: the next version from the commits, the
+image `ghcr.io/subpathdev/roborock-mcp:<version>`, a tag and a GitHub release.
