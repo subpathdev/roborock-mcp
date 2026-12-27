@@ -120,6 +120,7 @@ Wear and totals are read every tenth poll.
 | `domain.py` | Values, rules (what "start" means when paused, room names) and the ports |
 | `adapter.py` | The ports on python-roborock |
 | `login_store.py` | The login file |
+| `device_cache.py` | The library's device cache, made safe to write and read |
 | `poller.py`, `metrics.py` | Last readings and their Prometheus form |
 | `mcp_server.py` | MCP tools and their wire format |
 | `__main__.py` | Wiring, `serve`, `login`, `devices` |
