@@ -7,6 +7,7 @@ metadata:
   description: MCP server and Prometheus exporter for the Roborock vacuum at home.
   annotations:
     github.com/project-slug: subpathdev/roborock-mcp
+    backstage.io/techdocs-ref: dir:.
   tags: [python, mcp, prometheus]
 spec:
   type: service

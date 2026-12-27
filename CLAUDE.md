@@ -16,5 +16,7 @@ Roborock vacuum (Python on python-roborock).
 - A changed metric needs the README and the dashboard `grafana/dashboards/roborock.json` in
   `smart-home`.
 - Before handing over: the container command under "Development" in the README.
+- `docs/` is the TechDocs site: keep it in step with the README. This repo is public, so no
+  host names, addresses or other details of the home lab in it.
 - Conventional Commits; a `feat:` or `fix:` on `main` releases.
 - Technical text in English. Changes land through a pull request; never merge without Jan's OK.

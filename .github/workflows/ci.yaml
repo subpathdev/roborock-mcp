@@ -27,6 +27,17 @@ jobs:
       - run: mypy --python-executable "$(which python)"
       - run: python -m pytest -q
 
+  # The same build Backstage runs, but strict: a broken link or page fails.
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install "mkdocs-techdocs-core==2.0.0" "mkdocs==1.6.1"
+      - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/site"
+
   # Fails the build if a token or key slips into a commit.
   secrets:
     runs-on: ubuntu-latest
@@ -71,7 +82,7 @@ jobs:
   # Builds without pushing, so a broken Dockerfile shows up in the PR.
   image:
     if: github.event_name == 'pull_request'
-    needs: [test, secrets]
+    needs: [test, docs, secrets]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -82,7 +93,7 @@ jobs:
 
   release:
     if: github.event_name == 'push'
-    needs: [test, secrets]
+    needs: [test, docs, secrets]
     runs-on: ubuntu-latest
     # Two quick merges must not work out the same version.
     concurrency: release
