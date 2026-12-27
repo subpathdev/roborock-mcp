@@ -1,0 +1,32 @@
+# Backstage catalog entry for this repository. Owner, system and the
+# components named here are defined in the lab catalog.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: roborock-mcp
+  description: MCP server and Prometheus exporter for the Roborock vacuum at home.
+  annotations:
+    github.com/project-slug: subpathdev/roborock-mcp
+  tags: [python, mcp, prometheus]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:lab
+  system: smart-home
+  providesApis: [roborock-mcp]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: roborock-mcp
+  description: MCP tools for the robot vacuum (status, consumables, history, rooms, start, clean rooms, pause, return to dock).
+  annotations:
+    github.com/project-slug: subpathdev/roborock-mcp
+spec:
+  type: mcp
+  lifecycle: experimental
+  owner: group:lab
+  system: smart-home
+  # tools/list snapshot, kept current by tests/test_snapshot.py.
+  definition:
+    $text: ./api/mcp-tools.json
